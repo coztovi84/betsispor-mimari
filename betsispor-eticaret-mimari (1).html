@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betsispor — E-Ticaret Sistem Mimarisi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #0f0f0f;
+    --ink2: #3a3a3a;
+    --ink3: #6b6b6b;
+    --surface: #ffffff;
+    --surface2: #f5f4f0;
+    --surface3: #edecea;
+    --accent: #e84a1b;
+    --accent2: #1b4de8;
+    --accent3: #1aaa6e;
+    --border: #dddbd6;
+    --r: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface2);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--ink);
+    color: var(--surface);
+    padding: 80px 64px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .cover h1 span { color: var(--accent); }
+  .cover-sub {
+    font-size: 17px;
+    color: #aaa;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    border-top: 1px solid #333;
+    padding-top: 12px;
+    min-width: 120px;
+  }
+  .cover-meta-item .label { font-size: 11px; color: #777; letter-spacing: 0.1em; text-transform: uppercase; }
+  .cover-meta-item .val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: #fff; margin-top: 2px; }
+
+  /* NAV (TOC) */
+  .toc {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 64px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .toc a {
+    display: inline-block;
+    padding: 16px 20px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink3);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    letter-spacing: 0.03em;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* LAYOUT */
+  .page { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* SECTION */
+  section {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .sec-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 28px;
+  }
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* CARDS GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  @media (max-width: 900px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .cover { padding: 48px 32px 48px; }
+    .toc { padding: 0 24px; }
+    .page { padding: 0 24px; }
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 24px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .card ul { padding-left: 0; list-style: none; }
+  .card ul li {
+    font-size: 13.5px;
+    color: var(--ink2);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--surface3);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 11px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .badge-red { background: #fff0ed; color: #c0340d; }
+  .badge-blue { background: #eef3ff; color: #1b4de8; }
+  .badge-green { background: #edfbf4; color: #0d8a4e; }
+  .badge-gray { background: var(--surface3); color: var(--ink2); }
+  .badge-amber { background: #fef9ed; color: #a06500; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; border-radius: var(--r); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13.5px; }
+  thead tr { background: var(--surface3); }
+  th {
+    text-align: left;
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    white-space: nowrap;
+  }
+  td { padding: 10px 16px; border-top: 1px solid var(--border); color: var(--ink2); vertical-align: top; }
+  tr:hover td { background: var(--surface2); }
+  td code {
+    background: var(--surface3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: var(--accent);
+  }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-num.green { background: var(--accent3); }
+  .step-num.red { background: var(--accent); }
+  .step-num.blue { background: var(--accent2); }
+  .step-body h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .step-body p { font-size: 13.5px; color: var(--ink2); }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--ink);
+    color: #d4d0c8;
+    border-radius: var(--r);
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  .code-block .kw { color: #f97316; }
+  .code-block .str { color: #86efac; }
+  .code-block .cm { color: #6b7280; font-style: italic; }
+  .code-block .fn { color: #60a5fa; }
+  .code-block .ty { color: #c084fc; }
+
+  /* DB TABLE VISUAL */
+  .db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .db-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .db-card-head {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .db-card-head .tbl-icon {
+    width: 20px; height: 20px;
+    background: var(--accent);
+    border-radius: 4px;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .db-field {
+    padding: 7px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-family: 'Courier New', monospace;
+  }
+  .db-field:last-child { border-bottom: none; }
+  .db-field .fname { color: var(--ink); flex: 1; }
+  .db-field .ftype { color: var(--ink3); font-size: 11px; }
+  .db-field .pk { color: #f97316; font-size: 10px; font-weight: 700; }
+  .db-field .fk { color: #60a5fa; font-size: 10px; font-weight: 700; }
+  .db-field .idx { color: #a3e635; font-size: 10px; font-weight: 700; }
+
+  /* STACK ITEM */
+  .stack-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .stack-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .stack-item h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .stack-item p { font-size: 13px; color: var(--ink3); }
+
+  /* ROADMAP */
+  .roadmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .phase-head {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.25;
+  }
+  .phase-info .label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
+  .phase-info .name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+  .phase-body { background: var(--surface); padding: 0 20px 16px; }
+  .phase-task {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--surface3);
+    font-size: 13px;
+    color: var(--ink2);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .phase-task:last-child { border-bottom: none; }
+  .phase-task::before { content: '✓'; font-size: 10px; margin-top: 2px; flex-shrink: 0; }
+
+  /* WIREFRAME */
+  .wireframe {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .wf-header {
+    background: var(--surface3);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--ink3);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .wf-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .wf-body { padding: 20px; }
+  .wf-zone {
+    background: var(--surface2);
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--ink3);
+    font-family: 'Courier New', monospace;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .wf-zone.accent-zone {
+    background: #fff8f7;
+    border-color: #f8c8bc;
+    color: var(--accent);
+  }
+  .wf-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .wf-row .wf-zone { margin-bottom: 0; flex: 1; }
+
+  /* ADMIN MENU */
+  .admin-menu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .admin-menu-group { border-bottom: 1px solid var(--border); }
+  .admin-menu-group:last-child { border-bottom: none; }
+  .admin-menu-group-title {
+    padding: 12px 20px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-menu-item {
+    padding: 10px 20px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--surface3);
+  }
+  .admin-menu-item:last-child { border-bottom: none; }
+  .admin-menu-item .item-left { display: flex; align-items: center; gap: 10px; color: var(--ink2); }
+  .admin-menu-item .item-icon { font-size: 14px; width: 20px; text-align: center; }
+  .admin-menu-item .sub-count { font-size: 11px; color: var(--ink3); }
+
+  p { margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+  .text-muted { color: var(--ink3); font-size: 13.5px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .highlight-box {
+    background: #fff8f7;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 20px;
+    font-size: 13.5px;
+    color: var(--ink2);
+    margin: 16px 0;
+  }
+  .highlight-box.blue { background: #f0f5ff; border-color: var(--accent2); }
+  .highlight-box.green { background: #f0fdf6; border-color: var(--accent3); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Teknik Mimari Belgesi · v1.0</div>
+  <h1><span>Betsispor</span> E-Ticaret<br>Sistem Mimarisi</h1>
+  <p class="cover-sub">Müşteri arayüzü, yönetim paneli, veritabanı tasarımı, Excel import/export sistemi ve geliştirme yol haritasını kapsayan tam teknik spesifikasyon.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="label">Toplam Sayfa</div>
+      <div class="val">14 Çıktı</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">DB Tabloları</div>
+      <div class="val">18 Tablo</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Admin Ekranları</div>
+      <div class="val">32 Ekran</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Geliştirme Süresi</div>
+      <div class="val">~16 Hafta</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#features">01 Özellikler</a>
+  <a href="#database">02 Veritabanı</a>
+  <a href="#excel">03 Excel Sistemi</a>
+  <a href="#admin">04 Admin Panel</a>
+  <a href="#stack">05 Tech Stack</a>
+  <a href="#wireframe">06 Wireframe</a>
+  <a href="#roadmap">07 Roadmap</a>
+</nav>
+
+<div class="page">
+
+<!-- =================== SECTION 1: FEATURES =================== -->
+<section id="features">
+  <div class="sec-header">
+    <div class="sec-num">01</div>
+    <h2 class="sec-title">Tam Özellik Listesi</h2>
+  </div>
+
+  <p class="text-muted" style="margin-bottom:28px;">Sistem iki ana katmandan oluşur: müşterilere sunulan e-ticaret arayüzü ve yöneticilerin tüm operasyonu kontrol ettiği admin paneli.</p>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border);">A · Müşteri Arayüzü (Frontend)</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#fff0ed;">🏠</div>Ana Sayfa Modülleri</div>
+      <ul>
+        <li>Hero banner slider (swipe + otomatik)</li>
+        <li>Kampanya bantları (zamanlı)</li>
+        <li>Öne çıkan ürün kartları</li>
+        <li>Yeni gelenler vitrini</li>
+        <li>Çok satanlar bölümü</li>
+        <li>Marka logoları slider</li>
+        <li>Duyuru çubuğu (sticky top)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#eef3ff;">📂</div>Kategori & Listeleme</div>
+      <ul>
+        <li>3 kademeli hiyerarşik kategori</li>
+        <li>Sol panel filtre (marka, beden, renk)</li>
+        <li>Fiyat aralığı kaydırıcısı</li>
+        <li>KDV dahil/hariç toggle</li>
+        <li>Sadece stokta var filtresi</li>
+        <li>Sıralama: en çok satan, en yeni, fiyat</li>
+        <li>Grid / liste görünümü</li>
+        <li>URL'ye filtre yansıtma (SEO)</li>
+        <li>Infinite scroll / sayfalama</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#edfbf4;">👕</div>Ürün Detay Sayfası</div>
+      <ul>
+        <li>4 adet resim galerisi (zoom)</li>
+        <li>Beden seçimi (varyant tabanlı)</li>
+        <li>Beden başına stok göstergesi</li>
+        <li>Sepete ekle / favorilere ekle</li>
+        <li>Barkod, marka, renk, kategori bilgisi</li>
+        <li>Ürün açıklaması (rich text)</li>
+        <li>Tab: Özellikler / Kargo / İade</li>
+        <li>İlgili ürünler carousel</li>
+        <li>Schema markup (JSON-LD)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#fef9ed;">🛒</div>Sepet & Ödeme</div>
+      <ul>
+        <li>Canlı sepet (mini cart) overlay</li>
+        <li>Beden + adet düzenleme</li>
+        <li>Kupon kodu uygulama</li>
+        <li>Kargo seçimi (firma + tutar)</li>
+        <li>Sanal POS (kart bilgisi formu)</li>
+        <li>Havale/EFT ödeme seçeneği</li>
+        <li>Kapıda ödeme (opsiyonel)</li>
+        <li>Sipariş özet ekranı</li>
+        <li>Başarılı sipariş teşekkür sayfası</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#f3f0ff;">👤</div>Kullanıcı Paneli</div>
+      <ul>
+        <li>Kayıt / giriş / şifre unutma</li>
+        <li>Sipariş geçmişi ve detayı</li>
+        <li>Kargo takip entegrasyonu</li>
+        <li>Adres defteri (çoklu adres)</li>
+        <li>Fatura bilgileri yönetimi</li>
+        <li>İade talebi oluşturma</li>
+        <li>Favori ürünler</li>
+        <li>Profil düzenleme</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#f0fdf4;">📄</div>Ek Sayfalar & SEO</div>
+      <ul>
+        <li>Hakkımızda</li>
+        <li>İletişim (WhatsApp + harita)</li>
+        <li>KVKK metni</li>
+        <li>Mesafeli Satış Sözleşmesi</li>
+        <li>İade ve Değişim Politikası</li>
+        <li>Sitemap.xml otomatik üretimi</li>
+        <li>robots.txt yönetimi</li>
+        <li>Canonical URL yapısı</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:40px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--border);">B · Admin Panel Özellikleri</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#fff0ed;">📊</div>Dashboard</div>
+      <ul>
+        <li>Günlük / haftalık satış grafiği</li>
+        <li>Toplam sipariş / ciro / ziyaretçi</li>
+        <li>Bekleyen sipariş uyarısı</li>
+        <li>Kritik stok altı ürünler</li>
+        <li>En çok satan ürünler tablosu</li>
+        <li>Bekleyen ödeme bildirimleri</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#eef3ff;">📦</div>Ürün Yönetimi</div>
+      <ul>
+        <li>Excel ile toplu içe/dışa aktarma</li>
+        <li>Aynı barkod → güncelle mantığı</li>
+        <li>Manuel resim yükleme (4 resim)</li>
+        <li>Varyant stok yönetimi (beden:adet)</li>
+        <li>Toplu fiyat güncelleme (%)</li>
+        <li>Toplu kategori / marka değiştirme</li>
+        <li>Toplu silme / pasife alma</li>
+        <li>Ürün önizleme</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#edfbf4;">🗂️</div>Kategori & Marka</div>
+      <ul>
+        <li>3 seviyeli kategori ağacı</li>
+        <li>Sürükle-bırak sıralama</li>
+        <li>Kategori resmi / ikonu</li>
+        <li>Marka ekle / düzenle / sil</li>
+        <li>SEO: meta title, description</li>
+        <li>URL slug yönetimi</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#fef9ed;">📋</div>Sipariş Yönetimi</div>
+      <ul>
+        <li>Filtrelenebilir sipariş listesi</li>
+        <li>Durum güncelleme (5 aşama)</li>
+        <li>Kargo takip numarası girişi</li>
+        <li>Fatura bilgisi görüntüleme</li>
+        <li>İade talebi onaylama</li>
+        <li>Sipariş PDF/fatura çıktısı</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#f3f0ff;">💳</div>Ödeme & Kargo</div>
+      <ul>
+        <li>iyzico / PayTR / Param modülleri</li>
+        <li>Havale IBAN ve banka bilgileri</li>
+        <li>Kapıda ödeme açma/kapama</li>
+        <li>Kargo firma tanımı</li>
+        <li>Şehir bazlı fiyatlandırma</li>
+        <li>Ücretsiz kargo limit ayarı</li>
+        <li>Desi bazlı fiyat tablosu</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#f0fdf4;">🎟️</div>Kampanya & Stok</div>
+      <ul>
+        <li>Kupon kodu oluşturma (% / sabit)</li>
+        <li>Min. sepet tutarı şartı</li>
+        <li>Kategoriye özel kupon</li>
+        <li>Tarih aralığı tanımı</li>
+        <li>Kritik stok uyarısı (eşik)</li>
+        <li>Stok hareket geçmişi</li>
+        <li>Otomatik pasife alma</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SECTION 2: DATABASE =================== -->
+<section id="database">
+  <div class="sec-header">
+    <div class="sec-num">02</div>
+    <h2 class="sec-title">Veritabanı Tablo Yapısı</h2>
+  </div>
+
+  <p class="text-muted" style="margin-bottom:8px;">PostgreSQL üzerinde normalize edilmiş şema. <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-size:12.5px;">PK</code> = Birincil Anahtar, <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-size:12.5px;">FK</code> = Yabancı Anahtar, <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-size:12.5px;">IDX</code> = İndeksli alan</p>
+
+  <div class="highlight-box">
+    Toplam 18 ana tablo · İlişkisel bütünlük tam tanımlı · Soft-delete (deleted_at) tüm tablolarda geçerli
+  </div>
+
+  <div class="db-grid mt-24">
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>products</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="idx">IDX</span><span class="fname">barcode</span><span class="ftype">varchar(100) UNIQUE</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">brand_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">name</span><span class="ftype">varchar(255)</span></div>
+      <div class="db-field"><span class="fname">description</span><span class="ftype">text</span></div>
+      <div class="db-field"><span class="fname">price</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fname">vat_rate</span><span class="ftype">tinyint (0-100)</span></div>
+      <div class="db-field"><span class="fname">color</span><span class="ftype">varchar(50)</span></div>
+      <div class="db-field"><span class="fname">slug</span><span class="ftype">varchar(255) UNIQUE</span></div>
+      <div class="db-field"><span class="fname">status</span><span class="ftype">enum(active,passive)</span></div>
+      <div class="db-field"><span class="fname">is_featured</span><span class="ftype">boolean</span></div>
+      <div class="db-field"><span class="fname">meta_title</span><span class="ftype">varchar(255)</span></div>
+      <div class="db-field"><span class="fname">meta_desc</span><span class="ftype">text</span></div>
+      <div class="db-field"><span class="fname">created_at, updated_at, deleted_at</span><span class="ftype">timestamp</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>product_variants</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">product_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">size</span><span class="ftype">varchar(20)</span></div>
+      <div class="db-field"><span class="fname">stock</span><span class="ftype">int (default 0)</span></div>
+      <div class="db-field"><span class="fname">sku</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">price_override</span><span class="ftype">decimal(10,2) NULL</span></div>
+      <p style="padding:8px 16px;font-size:11.5px;color:var(--ink3);">UNIQUE (product_id, size)</p>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>product_images</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">product_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">path</span><span class="ftype">varchar(500)</span></div>
+      <div class="db-field"><span class="fname">sort_order</span><span class="ftype">tinyint (1-4)</span></div>
+      <div class="db-field"><span class="fname">alt_text</span><span class="ftype">varchar(200)</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>categories</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">parent_id</span><span class="ftype">bigint NULL</span></div>
+      <div class="db-field"><span class="fname">name</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">slug</span><span class="ftype">varchar(100) UNIQUE</span></div>
+      <div class="db-field"><span class="fname">image_path</span><span class="ftype">varchar(500)</span></div>
+      <div class="db-field"><span class="fname">depth</span><span class="ftype">tinyint (1,2,3)</span></div>
+      <div class="db-field"><span class="fname">sort_order</span><span class="ftype">int</span></div>
+      <div class="db-field"><span class="fname">meta_title, meta_desc</span><span class="ftype">varchar/text</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>product_categories</div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">product_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">category_id</span><span class="ftype">bigint</span></div>
+      <p style="padding:8px 16px;font-size:11.5px;color:var(--ink3);">PK (product_id, category_id) — Pivot tablo</p>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>brands</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">name</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">slug</span><span class="ftype">varchar(100) UNIQUE</span></div>
+      <div class="db-field"><span class="fname">logo_path</span><span class="ftype">varchar(500)</span></div>
+      <div class="db-field"><span class="fname">meta_title, meta_desc</span><span class="ftype">varchar/text</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>users</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="idx">IDX</span><span class="fname">email</span><span class="ftype">varchar(255) UNIQUE</span></div>
+      <div class="db-field"><span class="fname">name</span><span class="ftype">varchar(150)</span></div>
+      <div class="db-field"><span class="fname">phone</span><span class="ftype">varchar(20)</span></div>
+      <div class="db-field"><span class="fname">password</span><span class="ftype">varchar(255) hashed</span></div>
+      <div class="db-field"><span class="fname">email_verified_at</span><span class="ftype">timestamp</span></div>
+      <div class="db-field"><span class="fname">role</span><span class="ftype">enum(customer,admin,manager)</span></div>
+      <div class="db-field"><span class="fname">created_at, deleted_at</span><span class="ftype">timestamp</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>addresses</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">user_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">label</span><span class="ftype">varchar(50)</span></div>
+      <div class="db-field"><span class="fname">full_name</span><span class="ftype">varchar(150)</span></div>
+      <div class="db-field"><span class="fname">phone</span><span class="ftype">varchar(20)</span></div>
+      <div class="db-field"><span class="fname">city, district, neighborhood</span><span class="ftype">varchar</span></div>
+      <div class="db-field"><span class="fname">address_line</span><span class="ftype">text</span></div>
+      <div class="db-field"><span class="fname">postal_code</span><span class="ftype">varchar(10)</span></div>
+      <div class="db-field"><span class="fname">is_default</span><span class="ftype">boolean</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>orders</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="idx">IDX</span><span class="fname">order_number</span><span class="ftype">varchar(20) UNIQUE</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">user_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">shipping_address</span><span class="ftype">json</span></div>
+      <div class="db-field"><span class="fname">billing_info</span><span class="ftype">json</span></div>
+      <div class="db-field"><span class="fname">status</span><span class="ftype">enum(pending, preparing, shipped, delivered, cancelled, returned)</span></div>
+      <div class="db-field"><span class="fname">payment_method</span><span class="ftype">enum(card, bank_transfer, cod)</span></div>
+      <div class="db-field"><span class="fname">subtotal, shipping_cost, discount, total</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">coupon_id</span><span class="ftype">bigint NULL</span></div>
+      <div class="db-field"><span class="fname">cargo_company</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">tracking_number</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">notes</span><span class="ftype">text</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>order_items</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">order_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">product_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">variant_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">product_name (snapshot)</span><span class="ftype">varchar(255)</span></div>
+      <div class="db-field"><span class="fname">size (snapshot)</span><span class="ftype">varchar(20)</span></div>
+      <div class="db-field"><span class="fname">unit_price, vat_rate</span><span class="ftype">decimal / tinyint</span></div>
+      <div class="db-field"><span class="fname">quantity</span><span class="ftype">int</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>payments</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">order_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">provider</span><span class="ftype">varchar(50)</span></div>
+      <div class="db-field"><span class="fname">transaction_id</span><span class="ftype">varchar(255)</span></div>
+      <div class="db-field"><span class="fname">amount</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fname">status</span><span class="ftype">enum(pending, success, failed, refunded)</span></div>
+      <div class="db-field"><span class="fname">payload</span><span class="ftype">json (provider response)</span></div>
+      <div class="db-field"><span class="fname">paid_at</span><span class="ftype">timestamp</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>shipping_methods</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">company_name</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">base_price</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fname">free_above</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fname">is_active</span><span class="ftype">boolean</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>shipping_city_prices</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">shipping_method_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">city</span><span class="ftype">varchar(100)</span></div>
+      <div class="db-field"><span class="fname">price</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fname">desi_rate</span><span class="ftype">decimal(5,2) NULL</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>coupons</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="idx">IDX</span><span class="fname">code</span><span class="ftype">varchar(50) UNIQUE</span></div>
+      <div class="db-field"><span class="fname">discount_type</span><span class="ftype">enum(percent, fixed)</span></div>
+      <div class="db-field"><span class="fname">discount_value</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fname">min_cart_amount</span><span class="ftype">decimal(10,2)</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">category_id</span><span class="ftype">bigint NULL</span></div>
+      <div class="db-field"><span class="fname">starts_at, expires_at</span><span class="ftype">timestamp</span></div>
+      <div class="db-field"><span class="fname">usage_limit, used_count</span><span class="ftype">int</span></div>
+      <div class="db-field"><span class="fname">is_active</span><span class="ftype">boolean</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>stock_movements</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">variant_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">type</span><span class="ftype">enum(in, out, adjust, import)</span></div>
+      <div class="db-field"><span class="fname">quantity, before, after</span><span class="ftype">int</span></div>
+      <div class="db-field"><span class="fname">reason</span><span class="ftype">varchar(255)</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">created_by (user_id)</span><span class="ftype">bigint</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>wishlists</div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">user_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">product_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">created_at</span><span class="ftype">timestamp</span></div>
+      <p style="padding:8px 16px;font-size:11.5px;color:var(--ink3);">PK (user_id, product_id)</p>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>return_requests</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">order_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fk">FK</span><span class="fname">user_id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">reason</span><span class="ftype">text</span></div>
+      <div class="db-field"><span class="fname">status</span><span class="ftype">enum(pending, approved, rejected)</span></div>
+      <div class="db-field"><span class="fname">items_json</span><span class="ftype">json</span></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-head"><div class="tbl-icon">T</div>banners</div>
+      <div class="db-field"><span class="pk">PK</span><span class="fname">id</span><span class="ftype">bigint</span></div>
+      <div class="db-field"><span class="fname">title</span><span class="ftype">varchar(255)</span></div>
+      <div class="db-field"><span class="fname">image_path</span><span class="ftype">varchar(500)</span></div>
+      <div class="db-field"><span class="fname">link_url</span><span class="ftype">varchar(500)</span></div>
+      <div class="db-field"><span class="fname">sort_order, is_active</span><span class="ftype">int / boolean</span></div>
+      <div class="db-field"><span class="fname">starts_at, ends_at</span><span class="ftype">timestamp NULL</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== SECTION 3: EXCEL =================== -->
+<section id="excel">
+  <div class="sec-header">
+    <div class="sec-num">03</div>
+    <h2 class="sec-title">Excel Import / Export Sistemi</h2>
+  </div>
+
+  <div class="grid-2" style="gap:24px;">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;">Import (İçe Aktarma) Akışı</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num blue">1</div>
+          <div class="step-body">
+            <h4>Dosya Yükleme & Doğrulama</h4>
+            <p>Admin panelden .xlsx / .xls dosyası yüklenir. Sistem kolon başlıklarını doğrular: <em>Barkod, Marka, Urun, Fiyat, Renk, Kategori1, Beden, Beden Stok, KDV</em> zorunlu alanlardır. Eksik kolon varsa hata mesajı döner, işlem başlamaz.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">2</div>
+          <div class="step-body">
+            <h4>Satır Bazlı İşleme (Chunk)</h4>
+            <p>Büyük dosyalar için satırlar 100'lü gruplarda (chunk) işlenir. Her chunk bir kuyruğa (queue job) aktarılır; bu sayede 10.000+ ürünlü dosyalar sunucu zaman aşımına uğramadan aktarılır.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">3</div>
+          <div class="step-body">
+            <h4>Barkod Kontrol & Upsert Mantığı</h4>
+            <p>Her satır için <code>Barkod</code> değeri <code>products</code> tablosunda aranır.<br>
+            — <strong>Bulunamazsa:</strong> Yeni ürün oluşturulur.<br>
+            — <strong>Bulunursa:</strong> Mevcut ürün güncellenir (fiyat, stok, açıklama). Resim alanları boşsa mevcut resimler korunur.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">4</div>
+          <div class="step-body">
+            <h4>Marka ve Kategori Çözümleme</h4>
+            <p>Marka adı <code>brands</code> tablosunda aranır; yoksa otomatik oluşturulur. Kategori1 / Kategori2 / Kategori3 hiyerarşik olarak çözümlenir, her seviye yoksa otomatik eklenir.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">5</div>
+          <div class="step-body">
+            <h4>Varyant (Beden:Stok) Ayrıştırma</h4>
+            <p><code>Beden Stok</code> sütunu <em>"40:2, 41:0, 42:5"</em> formatında okunur. Her beden için <code>product_variants</code> kaydı oluşturulur/güncellenir. Stok 0 olan varyantlar pasif işaretlenir.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">6</div>
+          <div class="step-body">
+            <h4>Resim URL Kontrolü</h4>
+            <p>Resim01–Resim04 sütunları URL içeriyorsa arka planda indirilip CDN'e yüklenir. Boş URL'ler atlanır; mevcut resimler korunur. Geçersiz URL'ler import log'una kaydedilir.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">7</div>
+          <div class="step-body">
+            <h4>Slug ve SEO Oluşturma</h4>
+            <p>Her yeni ürün için <code>slug</code> otomatik üretilir (<em>urun-adi-barkod</em>). Çakışma varsa sonuna numara eklenir. Mevcut ürünlerin slug'ı değiştirilmez (SEO kaybı önlemi).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">8</div>
+          <div class="step-body">
+            <h4>Stok Hareket Kaydı</h4>
+            <p>Tüm stok değişiklikleri <code>stock_movements</code> tablosuna <code>type: import</code> ile kaydedilir. Import raporu: kaç ürün eklendi, kaç güncellendi, kaç hata oluştu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;">Export (Dışa Aktarma) & Özel Özellikler</h3>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">📤 Export Süreci</div>
+        <ul>
+          <li>Filtrelenmiş ürün listesi veya tüm katalog Excel'e aktarılır</li>
+          <li>Aynı kolon yapısı: tekrar import edilebilir format</li>
+          <li>Beden:Stok formatı otomatik birleştirilir</li>
+          <li>Stok 0 olan ürünler farklı renkte işaretlenir</li>
+          <li>Resim URL'leri CDN linki olarak dahil edilir</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">⚡ Toplu Güncelleme Araçları</div>
+        <ul>
+          <li>Seçili ürünlere % fiyat artış / indirim</li>
+          <li>Toplu kategori değiştirme</li>
+          <li>Toplu marka değiştirme</li>
+          <li>Toplu stok sıfırlama / pasife alma</li>
+          <li>Toplu KDV oranı güncelleme</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠️ Hata Yönetimi</div>
+        <ul>
+          <li>Import bittikten sonra hata raporu gösterilir</li>
+          <li>Hatalı satırlar ayrı Excel'e export edilir</li>
+          <li>Hata: geçersiz fiyat formatı, eksik barkod, bozuk resim URL</li>
+          <li>Kısmi başarı: hatalı satırlar atlanır, geçerliler işlenir</li>
+        </ul>
+      </div>
+
+      <div class="code-block mt-24">
+<span class="cm">// Excel sütun şablonu (tam yapı)</span>
+<span class="fn">Barkod</span>    | <span class="ty">varchar</span>  ZORUNLU (unique)
+<span class="fn">Marka</span>     | <span class="ty">varchar</span>  (auto-create)
+<span class="fn">ID</span>        | <span class="ty">varchar</span>  opsiyonel referans
+<span class="fn">Urun</span>      | <span class="ty">varchar</span>  ZORUNLU
+<span class="fn">Aciklama</span>  | <span class="ty">text</span>     (rich text)
+<span class="fn">Fiyat</span>     | <span class="ty">decimal</span>  "199.90"
+<span class="fn">Resim01-04</span>| <span class="ty">url</span>      boş olabilir
+<span class="fn">Renk</span>      | <span class="ty">varchar</span>
+<span class="fn">Kategori1</span> | <span class="ty">varchar</span>  Ana kategori
+<span class="fn">Kategori2</span> | <span class="ty">varchar</span>  Alt kategori
+<span class="fn">Kategori3</span> | <span class="ty">varchar</span>  3. seviye
+<span class="fn">Beden</span>     | <span class="ty">varchar</span>  "36,37,38,39"
+<span class="fn">BedenStok</span> | <span class="ty">varchar</span>  <span class="str">"36:5,37:2,38:0"</span>
+<span class="fn">KDV</span>       | <span class="ty">int</span>      0 | 10 | 20
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SECTION 4: ADMIN PANEL =================== -->
+<section id="admin">
+  <div class="sec-header">
+    <div class="sec-num">04</div>
+    <h2 class="sec-title">Admin Panel Ekranları</h2>
+  </div>
+
+  <p class="text-muted" style="margin-bottom:28px;">32 ekrandan oluşan tam yönetim paneli. Sol menü sabit, içerik alanı değişkendir.</p>
+
+  <div class="grid-2" style="gap:24px;align-items:start;">
+    <div class="admin-menu">
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Genel</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📊</span>Dashboard</div><span class="sub-count">Ana ekran</span></div>
+      </div>
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Katalog</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📦</span>Ürün Listesi</div><span class="sub-count">Tümü / Filtreli</span></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">➕</span>Ürün Ekle</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">✏️</span>Ürün Düzenle</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📥</span>Excel İmport</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📤</span>Excel Export</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🔄</span>Toplu Güncelleme</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📂</span>Kategoriler</div><span class="sub-count">Ağaç görünüm</span></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🏷️</span>Markalar</div></div>
+      </div>
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Siparişler</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📋</span>Tüm Siparişler</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">⏳</span>Bekleyenler</div><span class="badge badge-red">Yeni</span></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🚚</span>Kargoya Verilenler</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">✅</span>Teslim Edilenler</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">↩️</span>İade Talepleri</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🗑️</span>İptal Edilenler</div></div>
+      </div>
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Stok</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📉</span>Kritik Stok Uyarıları</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📜</span>Stok Hareketleri</div></div>
+      </div>
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Müşteriler</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">👥</span>Müşteri Listesi</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">👤</span>Müşteri Detayı</div></div>
+      </div>
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Pazarlama</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🖼️</span>Banner Yönetimi</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🎟️</span>Kupon Kodları</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🏆</span>Öne Çıkan Ürünler</div></div>
+      </div>
+      <div class="admin-menu-group">
+        <div class="admin-menu-group-title">Ayarlar</div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">💳</span>Ödeme Tanımları</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🚛</span>Kargo Tanımları</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🏙️</span>Şehir Bazlı Kargo</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🔑</span>Admin Kullanıcılar</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">🛡️</span>Yetki Rolleri</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">📄</span>Statik Sayfalar</div></div>
+        <div class="admin-menu-item"><div class="item-left"><span class="item-icon">⚙️</span>Site Ayarları</div></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px;">Yetki Rolleri</h3>
+      <div class="tbl-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead><tr><th>Ekran / İşlem</th><th>Tam Admin</th><th>Sipariş Yöneticisi</th><th>Ürün Yöneticisi</th></tr></thead>
+          <tbody>
+            <tr><td>Dashboard</td><td><span class="badge badge-green">✓ Tam</span></td><td><span class="badge badge-amber">Kısmi</span></td><td><span class="badge badge-amber">Kısmi</span></td></tr>
+            <tr><td>Ürün Ekle / Düzenle</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td><td><span class="badge badge-green">✓</span></td></tr>
+            <tr><td>Excel İmport/Export</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td><td><span class="badge badge-green">✓</span></td></tr>
+            <tr><td>Sipariş Görüntüle</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td></tr>
+            <tr><td>Sipariş Durum Güncelle</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td></tr>
+            <tr><td>Ödeme / Kargo Tanımları</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td><td><span class="badge badge-gray">✗</span></td></tr>
+            <tr><td>Admin Kullanıcı Yönetimi</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td><td><span class="badge badge-gray">✗</span></td></tr>
+            <tr><td>Kupon / Banner Yönetimi</td><td><span class="badge badge-green">✓</span></td><td><span class="badge badge-gray">✗</span></td><td><span class="badge badge-gray">✗</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box blue">
+        <strong>2FA (İki Faktör Doğrulama):</strong> Admin girişi için opsiyonel TOTP (Google Authenticator). Tam admin rolü için zorunlu, diğer roller için opsiyonel olarak yapılandırılabilir.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SECTION 5: TECH STACK =================== -->
+<section id="stack">
+  <div class="sec-header">
+    <div class="sec-num">05</div>
+    <h2 class="sec-title">Önerilen Teknoloji Stack'i</h2>
+  </div>
+
+  <div class="grid-2" style="gap:16px;margin-bottom:32px;">
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#eef3ff;">⚛️</div>
+      <div>
+        <h4>Frontend — Next.js 14 (App Router)</h4>
+        <p>SSG + ISR + SSR hibrit yapısı. Ürün/kategori sayfaları ISR ile önbelleklenir (revalidate: 300s). Korayspor / Barcin kalitesinde hız için ideal. Tailwind CSS ile stil yönetimi.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#edfbf4;">🔷</div>
+      <div>
+        <h4>Backend API — Laravel 11</h4>
+        <p>RESTful API (JSON). Eloquent ORM ile güçlü ilişki yönetimi. Queue sistemi (Redis) ile Excel import işlemlerini arka planda yürütme. Sanctum ile API kimlik doğrulama.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#fff8f0;">🗄️</div>
+      <div>
+        <h4>Veritabanı — PostgreSQL 16</h4>
+        <p>Full-text search, JSONB kolonlar (sipariş snapshotları için). Read replica ile okuma yükü dağıtımı. Migration + seeder sistemi ile versiyon kontrolü.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#f0fdf4;">⚡</div>
+      <div>
+        <h4>Cache — Redis</h4>
+        <p>Oturum yönetimi, ürün listesi önbellekleme, queue job storage. Laravel Cache driver olarak kullanılır. Trendyol tarzı anlık filtre için hız garantisi.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#fff0f0;">🖼️</div>
+      <div>
+        <h4>Resim — Cloudflare Images / S3</h4>
+        <p>Upload sırasında WebP'ye dönüştürme. Boyut bazlı thumbnail üretimi (thumbnail, medium, large). CDN üzerinden dağıtım, ürün galerisi için lazy loading.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#f5f0ff;">🎛️</div>
+      <div>
+        <h4>Admin Panel — React + Inertia.js</h4>
+        <p>Laravel ile monolitik entegrasyon, ayrı build gerekmez. Antd veya shadcn/ui ile hızlı geliştirme. SPA deneyimi, tam Türkçe arayüz.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#fdf0ff;">🔐</div>
+      <div>
+        <h4>Güvenlik — Laravel Sanctum + 2FA</h4>
+        <p>CSRF koruması, rate limiting, SQL injection Eloquent ile önlenir. Admin için TOTP tabanlı 2FA (pragmarx/google2fa). HTTPS zorunlu, CSP header'ları.</p>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon" style="background:#f0fff4;">📦</div>
+      <div>
+        <h4>Deployment — Docker + DigitalOcean / Hetzner</h4>
+        <p>Docker Compose ile geliştirme ortamı. Production: Nginx + PHP-FPM + Node + Redis. GitHub Actions ile CI/CD. Türkiye'ye yakın Hetzner Frankfurt önerilir (düşük gecikme).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box green">
+    <strong>Ödeme Entegrasyonu:</strong> iyzico (en yaygın) veya PayTR tercih edilebilir. Her iki provider için de soyut bir <code>PaymentGateway</code> interface'i yazılır — provider değişimi kod değişikliği gerektirmez, sadece config değişir.
+  </div>
+</section>
+
+<!-- =================== SECTION 6: WIREFRAME =================== -->
+<section id="wireframe">
+  <div class="sec-header">
+    <div class="sec-num">06</div>
+    <h2 class="sec-title">UI Wireframe Mantığı</h2>
+  </div>
+
+  <div class="grid-2" style="gap:24px;align-items:start;">
+    <div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">Ana Sayfa Düzeni</p>
+      <div class="wireframe">
+        <div class="wf-header"><div class="wf-dot" style="background:#e84a1b;"></div><div class="wf-dot" style="background:#f59e0b;"></div><div class="wf-dot" style="background:#22c55e;"></div><span style="margin-left:6px;">anasayfa.com</span></div>
+        <div class="wf-body">
+          <div class="wf-zone" style="background:#f0f5ff;border-color:#c7d7ff;">📢 Duyuru Çubuğu (Sticky Top)</div>
+          <div class="wf-zone accent-zone">🔍 Logo | Arama Barı | Sepet (Sticky Header)</div>
+          <div class="wf-zone" style="min-height:60px;line-height:60px;">🖼️ Hero Banner Slider (tam genişlik)</div>
+          <div class="wf-row">
+            <div class="wf-zone">🔥 Kampanya 1</div>
+            <div class="wf-zone">⭐ Kampanya 2</div>
+          </div>
+          <div class="wf-zone">Öne Çıkan Ürünler ↔ (4'lü grid / scroll)</div>
+          <div class="wf-zone">🆕 Yeni Gelenler ↔</div>
+          <div class="wf-zone">🏆 Çok Satanlar ↔</div>
+          <div class="wf-zone" style="font-size:11px;">Marka Logoları Slider</div>
+          <div class="wf-zone" style="font-size:11px;background:#f5f5f5;">Alt Bilgi: İletişim / Linkler / KVKK</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">Kategori / Listeleme Sayfası</p>
+      <div class="wireframe">
+        <div class="wf-header"><div class="wf-dot" style="background:#e84a1b;"></div><div class="wf-dot" style="background:#f59e0b;"></div><div class="wf-dot" style="background:#22c55e;"></div></div>
+        <div class="wf-body">
+          <div class="wf-zone accent-zone">Sticky Header</div>
+          <div class="wf-zone" style="font-size:11px;">Breadcrumb: Ana → Kategori1 → Kategori2</div>
+          <div style="display:flex;gap:8px;">
+            <div style="width:200px;flex-shrink:0;">
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;min-height:30px;line-height:30px;">Marka Filtresi</div>
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;min-height:30px;line-height:30px;">Beden Filtresi</div>
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;min-height:30px;line-height:30px;">Renk Filtresi</div>
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;min-height:30px;line-height:30px;">Fiyat Aralığı</div>
+              <div class="wf-zone" style="font-size:11px;min-height:30px;line-height:30px;">Stokta Var ☑</div>
+            </div>
+            <div style="flex:1;">
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;">Sıralama + Ürün Sayısı</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <div class="wf-zone" style="min-height:70px;font-size:11px;">Ürün Kartı</div>
+                <div class="wf-zone" style="min-height:70px;font-size:11px;">Ürün Kartı</div>
+                <div class="wf-zone" style="min-height:70px;font-size:11px;">Ürün Kartı</div>
+                <div class="wf-zone" style="min-height:70px;font-size:11px;">Ürün Kartı</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">Ürün Detay Sayfası</p>
+      <div class="wireframe">
+        <div class="wf-header"><div class="wf-dot" style="background:#e84a1b;"></div></div>
+        <div class="wf-body">
+          <div class="wf-zone accent-zone">Sticky Header</div>
+          <div style="display:flex;gap:8px;">
+            <div style="width:55%;">
+              <div class="wf-zone" style="min-height:100px;font-size:11px;">📷 Ana Resim (zoom)</div>
+              <div class="wf-row">
+                <div class="wf-zone" style="font-size:10px;">Resim 1</div>
+                <div class="wf-zone" style="font-size:10px;">Resim 2</div>
+                <div class="wf-zone" style="font-size:10px;">Resim 3</div>
+                <div class="wf-zone" style="font-size:10px;">Resim 4</div>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;">Marka / Ürün Adı</div>
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;">Fiyat (KDV)</div>
+              <div class="wf-zone" style="margin-bottom:4px;font-size:11px;">Beden Seçimi: [36][37][38]</div>
+              <div class="wf-zone accent-zone" style="margin-bottom:4px;font-size:11px;">🛒 Sepete Ekle</div>
+              <div class="wf-zone" style="font-size:11px;">♡ Favorilere Ekle</div>
+            </div>
+          </div>
+          <div class="wf-zone" style="font-size:11px;">Tab: Açıklama | Özellikler | Kargo & İade</div>
+          <div class="wf-zone" style="font-size:11px;">İlgili Ürünler ↔</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">Admin Dashboard</p>
+      <div class="wireframe">
+        <div class="wf-header" style="background:var(--ink);color:#aaa;">⬡ BETSISPOR ADMİN</div>
+        <div class="wf-body" style="padding:0;">
+          <div style="display:flex;min-height:220px;">
+            <div style="width:140px;border-right:1px dashed var(--border);padding:12px 8px;font-size:10px;font-family:'Courier New';color:var(--ink3);">
+              <div style="padding:4px 0;border-bottom:1px solid var(--border);">📊 Dashboard</div>
+              <div style="padding:4px 0;border-bottom:1px solid var(--border);">📦 Ürünler</div>
+              <div style="padding:4px 0;border-bottom:1px solid var(--border);">📋 Siparişler</div>
+              <div style="padding:4px 0;border-bottom:1px solid var(--border);">📉 Stok</div>
+              <div style="padding:4px 0;border-bottom:1px solid var(--border);">💳 Ödemeler</div>
+              <div style="padding:4px 0;">⚙️ Ayarlar</div>
+            </div>
+            <div style="flex:1;padding:12px;">
+              <div class="wf-row" style="margin-bottom:6px;">
+                <div class="wf-zone" style="font-size:10px;min-height:36px;">Toplam Sipariş</div>
+                <div class="wf-zone" style="font-size:10px;min-height:36px;">Günlük Ciro</div>
+                <div class="wf-zone" style="font-size:10px;min-height:36px;">Bekleyen</div>
+                <div class="wf-zone" style="font-size:10px;min-height:36px;">Kritik Stok</div>
+              </div>
+              <div class="wf-zone" style="min-height:60px;font-size:11px;">📈 Satış Grafiği (7 gün)</div>
+              <div class="wf-row">
+                <div class="wf-zone" style="font-size:10px;min-height:40px;">En Çok Satanlar</div>
+                <div class="wf-zone" style="font-size:10px;min-height:40px;">Son Siparişler</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box mt-24">
+    <strong>Tasarım Prensipleri (Korayspor / Barcin tarzı):</strong> Beyaz ağırlıklı arka plan · Syne / DM Sans font ailesi · 4-sütunlu ürün grid · Filtre paneli her zaman solda sabit · Sticky header scroll'da küçülür · WhatsApp floating button sağ alt · Kart hover efekti (scale + shadow) · Mobilde filtreler drawer/modal içinde
+  </div>
+</section>
+
+<!-- =================== SECTION 7: ROADMAP =================== -->
+<section id="roadmap">
+  <div class="sec-header">
+    <div class="sec-num">07</div>
+    <h2 class="sec-title">Geliştirme Roadmap'i</h2>
+  </div>
+
+  <p class="text-muted" style="margin-bottom:28px;">Toplam ~16 hafta. Tek geliştirici için tahmini; ekip varsa paralel fazlar çalışabilir.</p>
+
+  <div class="roadmap">
+    <div class="phase">
+      <div class="phase-head" style="background:#fff0ed;">
+        <div class="phase-num" style="color:var(--accent);">01</div>
+        <div class="phase-info">
+          <div class="label">Hafta 1–2</div>
+          <div class="name">Temel Altyapı</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Proje yapısı kurulumu (Laravel + Next.js)</div>
+        <div class="phase-task">Docker Compose geliştirme ortamı</div>
+        <div class="phase-task">PostgreSQL şema migrasyonları</div>
+        <div class="phase-task">Redis kurulumu</div>
+        <div class="phase-task">GitHub Actions CI/CD pipeline</div>
+        <div class="phase-task">Temel API authentication (Sanctum)</div>
+        <div class="phase-task">Admin login + 2FA altyapısı</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head" style="background:#eef3ff;">
+        <div class="phase-num" style="color:var(--accent2);">02</div>
+        <div class="phase-info">
+          <div class="label">Hafta 3–5</div>
+          <div class="name">Ürün & Katalog</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Ürün CRUD API'leri</div>
+        <div class="phase-task">Kategori hiyerarşi sistemi</div>
+        <div class="phase-task">Marka yönetimi</div>
+        <div class="phase-task">Varyant (beden:stok) sistemi</div>
+        <div class="phase-task">Resim yükleme + CDN entegrasyonu</div>
+        <div class="phase-task">Excel import/export (Queue ile)</div>
+        <div class="phase-task">Slug + SEO meta yönetimi</div>
+        <div class="phase-task">Admin panel: Ürün ekranları</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head" style="background:#edfbf4;">
+        <div class="phase-num" style="color:var(--accent3);">03</div>
+        <div class="phase-info">
+          <div class="label">Hafta 6–8</div>
+          <div class="name">Frontend Müşteri</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Next.js ana sayfa (banner, vitrinler)</div>
+        <div class="phase-task">Kategori sayfası + filtre paneli</div>
+        <div class="phase-task">Ürün detay sayfası (galeri, varyant)</div>
+        <div class="phase-task">Arama (tam metin + anlık sonuç)</div>
+        <div class="phase-task">Kullanıcı kayıt / giriş / profil</div>
+        <div class="phase-task">Favori sistemi</div>
+        <div class="phase-task">Sitemap.xml + robots.txt + Schema markup</div>
+        <div class="phase-task">Mobil optimizasyon (Tailwind breakpoints)</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head" style="background:#fef9ed;">
+        <div class="phase-num" style="color:#a06500;">04</div>
+        <div class="phase-info">
+          <div class="label">Hafta 9–11</div>
+          <div class="name">Sepet & Ödeme</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Sepet sistemi (Redux / Zustand)</div>
+        <div class="phase-task">Kargo seçimi entegrasyonu</div>
+        <div class="phase-task">iyzico Sanal POS entegrasyonu</div>
+        <div class="phase-task">Havale / EFT ödeme akışı</div>
+        <div class="phase-task">Kupon kodu uygulaması</div>
+        <div class="phase-task">Sipariş oluşturma ve stok düşme</div>
+        <div class="phase-task">Sipariş onay e-postası (queue)</div>
+        <div class="phase-task">Kullanıcı paneli: sipariş geçmişi</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head" style="background:#f5f0ff;">
+        <div class="phase-num" style="color:#6b21a8;">05</div>
+        <div class="phase-info">
+          <div class="label">Hafta 12–13</div>
+          <div class="name">Admin Panel (Tam)</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Dashboard grafikleri (Chart.js)</div>
+        <div class="phase-task">Sipariş yönetimi + durum güncelleme</div>
+        <div class="phase-task">Kargo takip numarası girişi</div>
+        <div class="phase-task">İade talebi onay akışı</div>
+        <div class="phase-task">Kritik stok uyarı sistemi</div>
+        <div class="phase-task">Banner / kampanya yönetimi</div>
+        <div class="phase-task">Kupon kodu paneli</div>
+        <div class="phase-task">Müşteri listesi + detay</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head" style="background:#f0fdf6;">
+        <div class="phase-num" style="color:#0d8a4e;">06</div>
+        <div class="phase-info">
+          <div class="label">Hafta 14–15</div>
+          <div class="name">Test & Optimizasyon</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Lighthouse performans optimizasyonu (90+)</div>
+        <div class="phase-task">Next.js ISR cache ayarları</div>
+        <div class="phase-task">Resim lazy loading + WebP</div>
+        <div class="phase-task">Security audit (OWASP Top 10)</div>
+        <div class="phase-task">E2E test (Playwright)</div>
+        <div class="phase-task">Ödeme test ortamı (sandbox)</div>
+        <div class="phase-task">Cross-browser + mobil test</div>
+        <div class="phase-task">KVKK / hukuki metinler</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head" style="background:var(--ink);">
+        <div class="phase-num" style="color:#fff;opacity:0.3;">07</div>
+        <div class="phase-info">
+          <div class="label" style="color:#777;">Hafta 16</div>
+          <div class="name" style="color:#fff;">Canlıya Alma</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-task">Production server kurulumu</div>
+        <div class="phase-task">Domain + SSL yapılandırması</div>
+        <div class="phase-task">DNS geçişi (min downtime)</div>
+        <div class="phase-task">Mevcut betsispor.com ürün verisi aktarımı</div>
+        <div class="phase-task">Ödeme entegrasyonu canlı aktivasyon</div>
+        <div class="phase-task">Monitoring (Sentry + Uptime)</div>
+        <div class="phase-task">Backup otomasyonu</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight-box green mt-24">
+    <strong>Veri Göçü (Migration) Notu:</strong> Mevcut betsispor.com'daki ürünler Excel export + import sistemiyle yeni platforma aktarılır. DNS geçişi öncesinde 2–3 günlük paralel çalışma yapılması, sipariş kaybını önler. Eski sitede "Bakım modu" açılır, yeni sitede ön sipariş alınmaya başlanır.
+  </div>
+</section>
+
+</div><!-- /page -->
+
+<footer style="background:var(--ink);color:#666;text-align:center;padding:32px;font-size:12px;margin-top:48px;">
+  Betsispor E-Ticaret Sistem Mimarisi · Teknik Spesifikasyon Belgesi · 2025
+</footer>
+
+</body>
+</html>
